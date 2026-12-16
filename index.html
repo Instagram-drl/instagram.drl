@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram.Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 350px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.login-box {
+    background: white;
+    border: 1px solid #dbdbdb;
+    padding: 40px 35px 25px;
+}
+
+.logo {
+    font-family: cursive;
+    font-size: 43px;
+    margin-bottom: 35px;
+    color: #262626;
+}
+
+input {
+    width: 100%;
+    padding: 13px 9px;
+    margin-bottom: 8px;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    background: #fafafa;
+    font-size: 12px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 55px;
+}
+
+.show {
+    position: absolute;
+    right: 9px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-weight: bold;
+}
+
+.login {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #0095f6;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.or {
+    color: #737373;
+    margin: 22px 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.facebook {
+    color: #385185;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.forgot {
+    color: #00376b;
+    font-size: 12px;
+    margin-top: 22px;
+    display: block;
+    text-decoration: none;
+}
+
+.signup {
+    background: white;
+    border: 1px solid #dbdbdb;
+    margin-top: 10px;
+    padding: 22px;
+    font-size: 14px;
+}
+
+.signup a {
+    color: #0095f6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#verification {
+    display: none;
+    background: white;
+    border: 1px solid #dbdbdb;
+    padding: 40px 25px;
+}
+
+.check {
+    font-size: 55px;
+    color: #16a34a;
+    margin-bottom: 20px;
+}
+
+#verification h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+#verification p {
+    font-size: 14px;
+    color: #737373;
+    line-height: 1.6;
+}
+
+.back {
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: none;
+    background: #0095f6;
+    color: white;
+    border-radius: 7px;
+}
+
+.footer {
+    color: #8e8e8e;
+    font-size: 11px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="login-box" id="loginBox">
+
+        <h1 class="logo">Instagram</h1>
+
+        <form id="demoForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username or email"
+                autocomplete="off"
+                required
+            >
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show"
+                    onclick="togglePassword()">
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="login">
+                Log in
+            </button>
+
+        </form>
+
+        <div class="or">──────── OR ────────</div>
+
+        <p class="facebook">
+             login new account
+        </p>
+
+        <a href="#" class="forgot">
+            Forgot password?
+        </a>
+
+    </div>
+
+    <div id="verification">
+
+        <div class="check">✓</div>
+
+        <h2> verified!</h2>
+
+        <p>
+            Your demonstration has been completed successfully.
+            <br><br>
+            Please wait for a message.
+        </p>
+
+        <button class="back" onclick="goBack()">
+            Back
+        </button>
+
+    </div>
+
+    <div class="signup" id="signup">
+        Don't have an account?
+        <a href="#">Sign up</a>
+    </div>
+
+    <div class="footer">
+        terms and rules
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".show");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "Hide";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "Show";
+
+    }
+}
+
+document.getElementById("demoForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+        return;
+    }
+
+    // Clear the password immediately.
+    document.getElementById("password").value = "";
+
+    // Display the local demo verification screen.
+    document.getElementById("loginBox").style.display = "none";
+
+    document.getElementById("signup").style.display = "none";
+
+    document.getElementById("verification").style.display = "block";
+
+});
+
+function goBack() {
+
+    document.getElementById("verification").style.display = "none";
+
+    document.getElementById("loginBox").style.display = "block";
+
+    document.getElementById("signup").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
